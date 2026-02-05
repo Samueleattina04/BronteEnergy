@@ -7,8 +7,8 @@
 
     <!-- Primary Meta Tags -->
     <title>@yield('title', 'L.S.C. Srl - Brontenergy | Materiale Elettrico, Fotovoltaico e Climatizzazione a Bronte')</title>
-    <meta name="title" content="@yield('title', 'L.S.C. Srl - Brontenergy | Materiale Elettrico, Fotovoltaico e Climatizzazione a Bronte')">
-    <meta name="description" content="@yield('description', 'L.S.C. Srl del Gruppo Brontenergy: vendita materiale elettrico, idraulica, termoidraulica, climatizzazione, fotovoltaico, videosorveglianza e automazione a Bronte (CT). Progettazione e installazione impianti.')">
+    <meta name="title" content="@yield('meta_title', 'L.S.C. Srl - Brontenergy | Materiale Elettrico, Fotovoltaico e Climatizzazione a Bronte')">
+    <meta name="description" content="@yield('meta_description', 'L.S.C. Srl del Gruppo Brontenergy: vendita materiale elettrico, idraulica, termoidraulica, climatizzazione, fotovoltaico, videosorveglianza e automazione a Bronte (CT). Progettazione e installazione impianti.')">
     <meta name="keywords" content="materiale elettrico, fotovoltaico, climatizzazione, idraulica, termoidraulica, videosorveglianza, automazione, Bronte, Catania, Sicilia, impianti elettrici, energia rinnovabile, efficientamento energetico">
     <meta name="author" content="L.S.C. Srl - Gruppo Brontenergy">
     <meta name="robots" content="index, follow">
@@ -18,18 +18,18 @@
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ url()->current() }}">
-    <meta property="og:title" content="@yield('title', 'L.S.C. Srl - Brontenergy | Materiale Elettrico e Fotovoltaico')">
-    <meta property="og:description" content="@yield('description', 'Vendita materiale elettrico, idraulica, climatizzazione, fotovoltaico e automazione a Bronte. Progettazione e installazione impianti.')">
+    <meta property="og:title" content="@yield('meta_title', 'L.S.C. Srl - Brontenergy | Materiale Elettrico e Fotovoltaico')">
+    <meta property="og:description" content="@yield('meta_description', 'Vendita materiale elettrico, idraulica, climatizzazione, fotovoltaico e automazione a Bronte. Progettazione e installazione impianti.')">
     <meta property="og:image" content="{{ asset('images/og-image.jpg') }}">
     <meta property="og:locale" content="it_IT">
     <meta property="og:site_name" content="L.S.C. Srl - Brontenergy">
 
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:url" content="{{ url()->current() }}">
-    <meta property="twitter:title" content="@yield('title', 'L.S.C. Srl - Brontenergy')">
-    <meta property="twitter:description" content="@yield('description', 'Vendita materiale elettrico, fotovoltaico e climatizzazione a Bronte.')">
-    <meta property="twitter:image" content="{{ asset('images/og-image.jpg') }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="{{ url()->current() }}">
+    <meta name="twitter:title" content="@yield('meta_title', 'L.S.C. Srl - Brontenergy')">
+    <meta name="twitter:description" content="@yield('meta_description', 'Vendita materiale elettrico, fotovoltaico e climatizzazione a Bronte.')">
+    <meta name="twitter:image" content="{{ asset('images/og-image.jpg') }}">
 
     <!-- Geo Tags for Local SEO -->
     <meta name="geo.region" content="IT-CT">
@@ -62,59 +62,62 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 
-    <!-- Schema.org Structured Data -->
+    <!-- Schema.org Structured Data for Local Business -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "L.S.C. Srl - Brontenergy",
-        "description": "Vendita di materiale elettrico, idraulica, termoidraulica, climatizzazione, illuminazione, automazione, videosorveglianza. Progettazione e installazione impianti fotovoltaici.",
-        "image": "{{ asset('images/logo.png') }}",
-        "url": "{{ url('/') }}",
-        "telephone": "+39095693353",
-        "email": "lscsrl.elettroingros3@gmail.com",
-        "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Viale John Kennedy, Zona Artigianale",
-            "addressLocality": "Bronte",
-            "addressRegion": "CT",
-            "postalCode": "95034",
-            "addressCountry": "IT"
-        },
-        "geo": {
-            "@type": "GeoCoordinates",
-            "latitude": 37.7847,
-            "longitude": 14.8336
-        },
-        "openingHoursSpecification": [
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "08:00",
-                "closes": "13:00"
-            },
-            {
-                "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "15:00",
-                "closes": "19:00"
-            }
+    {!! json_encode([
+        '@context' => 'https://schema.org',
+        '@type' => 'LocalBusiness',
+        'name' => 'L.S.C. Srl - Brontenergy',
+        'description' => 'Vendita di materiale elettrico, idraulica, termoidraulica, climatizzazione, illuminazione, automazione, videosorveglianza. Progettazione e installazione impianti fotovoltaici.',
+        'image' => asset('images/logo.png'),
+        'url' => url('/'),
+        'telephone' => '+39095693353',
+        'email' => 'lscsrl.elettroingros3@gmail.com',
+        'address' => [
+            '@type' => 'PostalAddress',
+            'streetAddress' => 'Viale John Kennedy, Zona Artigianale',
+            'addressLocality' => 'Bronte',
+            'addressRegion' => 'CT',
+            'postalCode' => '95034',
+            'addressCountry' => 'IT'
         ],
-        "priceRange": "$$",
-        "areaServed": {
-            "@type": "GeoCircle",
-            "geoMidpoint": {
-                "@type": "GeoCoordinates",
-                "latitude": 37.7847,
-                "longitude": 14.8336
-            },
-            "geoRadius": "50000"
-        },
-        "sameAs": []
-    }
+        'geo' => [
+            '@type' => 'GeoCoordinates',
+            'latitude' => 37.7847,
+            'longitude' => 14.8336
+        ],
+        'openingHoursSpecification' => [
+            [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                'opens' => '08:00',
+                'closes' => '13:00'
+            ],
+            [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+                'opens' => '15:00',
+                'closes' => '19:00'
+            ],
+            [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Saturday'],
+                'opens' => '08:00',
+                'closes' => '13:00'
+            ]
+        ],
+        'priceRange' => '$$',
+        'areaServed' => [
+            '@type' => 'GeoCircle',
+            'geoMidpoint' => [
+                '@type' => 'GeoCoordinates',
+                'latitude' => 37.7847,
+                'longitude' => 14.8336
+            ],
+            'geoRadius' => '50000'
+        ]
+    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT) !!}
     </script>
-
-    @yield('head')
 </head>
 <body>
     <!-- Navigation -->
@@ -141,7 +144,5 @@
 
     <!-- Custom JS -->
     <script src="{{ asset('js/main.js') }}"></script>
-
-    @yield('scripts')
 </body>
 </html>
